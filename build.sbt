@@ -11,9 +11,8 @@ scalacOptions ++= Seq(
   "-Wvalue-discard",
   "-Wnonunit-statement",
   "-Yexplicit-nulls",
-  "-Wsafe-init",
-  "-Werror"
-)
+  "-Wsafe-init"
+) ++ Option.when(sys.env.contains("CI"))("-Werror")
 
 libraryDependencies ++= Seq(
   "com.novocode"   %  "junit-interface" % "0.11"   % Test,
