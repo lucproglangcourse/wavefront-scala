@@ -16,12 +16,10 @@ object Main:
 
   def wavefront(n: Int) =
     lazy val a: LazyList[LazyList[Int]] = LazyList.tabulate(n, n)((i, j) =>
-      if i == 0 then
-        j
-      else if j == 0 then
-        i
-      else
-        a(i)(j - 1) + a(i - 1)(j - 1) + a(i - 1)(j))
+      if i == 0 then j
+      else if j == 0 then i
+      else a(i)(j - 1) + a(i - 1)(j - 1) + a(i - 1)(j)
+    )
     a
 
 end Main
